@@ -1,0 +1,30 @@
+/* PLAYHUB — DESIGN TOKENS | Dark Premium */
+:root {
+  color-scheme: dark;
+  --bg: #101018; --surface: #181822; --surface-2: #20202d; --surface-3: #292938;
+  --text: #f5f4fa; --text-soft: #b8b6c8; --muted: #9693a8;
+  --primary: #a78bfa; --primary-strong: #8b5cf6; --secondary: #f472b6;
+  --accent: #5eead4; --danger: #fb7185; --border: #343345;
+  --shadow: 0 18px 50px rgba(0,0,0,.28); --glow: 0 0 42px rgba(139,92,246,.18);
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --radius-sm: 10px; --radius: 18px; --radius-lg: 28px; --pill: 999px;
+  --container: 1180px; --transition: 180ms ease;
+  --font-scale: 1;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f4fa; --surface: #ffffff; --surface-2: #eeecf5; --surface-3: #e4e0ef;
+  --text: #191725; --text-soft: #4d4a5d; --muted: #656174;
+  --primary: #6d45cf; --primary-strong: #5934b4; --secondary: #bd286e;
+  --accent: #087f73; --danger: #b4233d; --border: #d9d5e5;
+  --shadow: 0 18px 50px rgba(40,30,70,.10); --glow: 0 0 42px rgba(109,69,207,.12);
+}
+.high-contrast {
+  --bg: #000; --surface: #000; --surface-2: #000; --surface-3: #111;
+  --text: #fff; --text-soft: #fff; --muted: #fff;
+  --primary: #ff0; --primary-strong: #ff0; --secondary: #0ff; --accent: #0f0;
+  --border: #fff;
+}
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
