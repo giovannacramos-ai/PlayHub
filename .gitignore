@@ -1,0 +1,74 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs e temporários
+*.log
+*.tmp
+*.cache
+
+# PLAYHUB SECURITY PRO 1
+.env
+.env.*
+!.env.example
+/playhub_private/
+/private/
+**/smtp.php
+**/smtp.local.php
+**/recaptcha.local.php
+**/config.local.php
+!api/recaptcha.php
+*.pem
+*.key
+*.pfx
+*.log
+*.bak
+*.backup
+*.old
+*.tmp
+*.zip
+*.7z
+*.sql.gz
+*dump*.sql
+*backup*.sql
+**/__pycache__/
+*.pyc
+/xampp/
+/mysql/
+/apache/
+/php/
+/backups/
+/backup/# Backups
+*.bak
+*.backup
+*.backup-*
+*.old
+*.zip
+*.log
+
+# Credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+smtp.php
+playhub_private/
+
+# Arquivos temporarios
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+!PHPMailer/src/SMTP.php

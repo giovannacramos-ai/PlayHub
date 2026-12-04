@@ -44,6 +44,8 @@
     payload.action = action;
     payload.csrf = csrf;
     if (action === 'register' && payload.password !== payload.confirm) { showStatus('As senhas digitadas não são iguais.', false); $('#registerConfirm').focus(); return; }
+    payload['g-recaptcha-response'] = window.playhubCaptchaToken(form);
+    if (!payload['g-recaptcha-response']) { showStatus('Confirme que você não é um robô.', false); return; }
     const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
     submit.textContent = action === 'login' ? 'Entrando...' : 'Criando conta...';
@@ -54,7 +56,7 @@
       showStatus(data.message + ' Redirecionando...', true);
       window.location.href = 'index.html';
     } catch { showStatus('Falha de conexão. Confira se Apache e MySQL estão iniciados no XAMPP.', false); }
-    finally { submit.disabled = false; submit.textContent = action === 'login' ? 'Entrar no PlayHub ↗' : 'Criar minha conta ↗'; }
+    finally { window.playhubCaptchaReset(form); submit.disabled = false; submit.textContent = action === 'login' ? 'Entrar no PlayHub ↗' : 'Criar minha conta ↗'; }
   }
   loginForm.addEventListener('submit', event => { event.preventDefault(); submitAuth('login', loginForm); });
   registerForm.addEventListener('submit', event => { event.preventDefault(); submitAuth('register', registerForm); });

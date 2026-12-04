@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
+  <link rel="icon" type="image/png" href="assets/playhub-logo.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PlayHub: descubra jogos, explore categorias e personalize sua experiência.">
@@ -15,14 +16,23 @@
   <script src="js/form.js" defer></script>
   <link rel="stylesheet" href="css/enhancements.css"><link rel="stylesheet" href="css/catalog-extra.css">
   <script src="js/games-data.js" defer></script>
+  <script src="js/ultimate-data.js" defer></script>
   <script src="js/enhancements.js" defer></script>
   <script src="js/auth-ui.js" defer></script>
+  <style>
+    .brand .playhub-brand-logo { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(139, 92, 246, .45)); }
+    .site-footer .playhub-brand-logo { width: 44px; height: 44px; }
+    @media (max-width: 600px) { .brand .playhub-brand-logo { width: 36px; height: 36px; } }
+  </style>
+<link rel="stylesheet" href="css/reviews.css"><script src="js/reviews.js" defer></script>
+<link rel="stylesheet" href="css/responsive-pro.css">
+<script src="js/responsive-pro.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner container">
-    <a class="brand" href="index.html" aria-label="PlayHub, página inicial"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">HUB</span></span></a>
+    <a class="brand" href="index.html" aria-label="PlayHub, página inicial"><img class="playhub-brand-logo" src="assets/playhub-logo.png" alt="" width="48" height="48"><span>PLAY<span class="brand-accent">HUB</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
       <a href="#destaques">Destaques</a><a href="#jogos">Explorar jogos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
@@ -55,9 +65,9 @@
     <div class="container"><div class="feature-carousel" id="featureCarousel">
       <button id="prevSlide" class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Destaque anterior">&#10094;</button>
       <button id="nextSlide" class="carousel-arrow carousel-arrow-next" type="button" aria-label="Próximo destaque">&#10095;</button>
-      <article class="feature-slide is-active" data-slide="0"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=85" alt="Ambiente de jogos com iluminação colorida"><div class="feature-overlay"><span class="pill">ESCOLHA DA SEMANA</span><h3>Seu próximo desafio<br>está esperando.</h3><p>Explore o catálogo e encontre uma nova aventura.</p><a class="button button-primary" href="#jogos">Ver catálogo</a></div></article>
-      <article class="feature-slide" data-slide="1"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85" alt="Computador e periféricos em uma estação gamer"><div class="feature-overlay"><span class="pill">COMPETITIVO</span><h3>Prepare-se para<br>o próximo nível.</h3><p>Descubra jogos de ação e competição.</p><a class="button button-primary" href="#jogos">Explorar jogos</a></div></article>
-      <article class="feature-slide" data-slide="2"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85" alt="Paisagem noturna com céu estrelado"><div class="feature-overlay"><span class="pill">NOVOS MUNDOS</span><h3>Grandes histórias.<br>Novas jornadas.</h3><p>Encontre experiências para todos os estilos.</p><a class="button button-primary" href="#jogos">Encontrar meu jogo</a></div></article>
+      <article class="feature-slide is-active" data-slide="0"><img src="assets/catalogo/destaque-1.svg" alt="Arte geométrica ilustrativa do PlayHub"><div class="feature-overlay"><span class="pill">ESCOLHA DA SEMANA</span><h3>Seu próximo desafio<br>está esperando.</h3><p>Explore o catálogo e encontre uma nova aventura.</p><a class="button button-primary" href="#jogos">Ver catálogo</a></div></article>
+      <article class="feature-slide" data-slide="1"><img src="assets/catalogo/destaque-2.svg" alt="Arte geométrica ilustrativa do PlayHub"><div class="feature-overlay"><span class="pill">COMPETITIVO</span><h3>Prepare-se para<br>o próximo nível.</h3><p>Descubra jogos de ação e competição.</p><a class="button button-primary" href="#jogos">Explorar jogos</a></div></article>
+      <article class="feature-slide" data-slide="2"><img src="assets/catalogo/destaque-3.svg" alt="Arte geométrica ilustrativa do PlayHub"><div class="feature-overlay"><span class="pill">NOVOS MUNDOS</span><h3>Grandes histórias.<br>Novas jornadas.</h3><p>Encontre experiências para todos os estilos.</p><a class="button button-primary" href="#jogos">Encontrar meu jogo</a></div></article>
     </div><div class="carousel-dots" id="carouselDots" aria-label="Selecionar destaque"><button class="dot is-active" aria-label="Destaque 1" aria-pressed="true"></button><button class="dot" aria-label="Destaque 2" aria-pressed="false"></button><button class="dot" aria-label="Destaque 3" aria-pressed="false"></button></div></div>
   </section>
 
@@ -109,7 +119,7 @@
       <h2 id="dialogTitle">Jogo</h2>
       <p id="dialogDescription"></p>
       <div class="dialog-meta" id="dialogMeta"></div><div id="dialogExtra" class="dialog-extra"></div>
-      <button class="button button-primary" id="dialogFavorite" type="button">♡ Adicionar aos favoritos</button>
+      <button class="button button-primary" id="dialogFavorite" type="button">♡ Adicionar aos favoritos</button><section id="phReviews" aria-live="polite"></section>
     </div>
   </div>
 </dialog>
@@ -119,6 +129,6 @@
   <button type="button" id="toggleThemePanel" class="panel-action">◐ Alternar tema</button><button type="button" id="fontUp" class="panel-action">A+ Aumentar fonte</button><button type="button" id="fontDown" class="panel-action">A− Diminuir fonte</button><button type="button" id="highContrast" class="panel-action" aria-pressed="false">◑ Alto contraste</button><button type="button" id="resetPrefs" class="panel-action">↺ Restaurar padrões</button>
 </aside>
 <button class="accessibility-fab" id="accessibilityFab" aria-label="Abrir opções de acessibilidade" aria-expanded="false">♿</button>
-<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">HUB</span></span></a><p>Descubra. Explore. Jogue.</p><nav aria-label="Navegação do rodapé"><a href="#destaques">Destaques</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="login.php">Entrar</a></nav></div><div class="container footer-bottom">© 2026 PlayHub — Projeto acadêmico de Desenvolvimento de Interfaces.</div></footer>
+<footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><img class="playhub-brand-logo" src="assets/playhub-logo.png" alt="" width="48" height="48"><span>PLAY<span class="brand-accent">HUB</span></span></a><p>Descubra. Explore. Jogue.</p><nav aria-label="Navegação do rodapé"><a href="#destaques">Destaques</a><a href="#jogos">Jogos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="login.php">Entrar</a></nav></div><div class="container footer-bottom">© 2026 PlayHub — Projeto acadêmico de Desenvolvimento de Interfaces.</div></footer>
 </body>
 </html>

@@ -1,0 +1,110 @@
+/* PlayHub Responsive Pro 1 - overrides loaded after existing styles. */
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas { max-width: 100%; }
+[hidden] { display: none !important; }
+:where(.hero-copy,.game-info,.dialog-copy,.contact-grid > *, .about-grid > *, .profile .panel, .login-card, .login-showcase, .login-premium-wrap > *) { min-width: 0; overflow-wrap: anywhere; }
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea,fieldset) { min-width: 0; max-width: 100%; }
+:where(button,a,input,select,textarea):focus-visible { outline: 3px solid var(--accent,#a78bfa); outline-offset: 3px; }
+#accountLink { min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.hero-stats, .game-meta, .game-card-actions, .catalog-tool-group, .footer-inner nav { flex-wrap: wrap; }
+.game-meta .rating { white-space: normal; }
+.game-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.game-cover { height: auto; aspect-ratio: 460 / 215; }
+.game-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-card .cover-placeholder { min-height: 0; }
+.game-card .game-info p { min-height: 0; }
+.game-dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+.game-dialog .dialog-content { grid-template-columns: 1fr; }
+.game-dialog .dialog-content > img { height: auto; min-height: 0; aspect-ratio: 460 / 215; object-fit: contain; background: #101018; }
+.game-dialog .dialog-close { position: sticky; top: 10px; justify-self: end; grid-row: 1; grid-column: 1; margin: 10px 10px -54px 0; width: 44px; height: 44px; align-self: start; z-index: 5; }
+.game-dialog #dialogImage { grid-row: 1; grid-column: 1; }
+.game-dialog .dialog-copy { padding: clamp(16px,4vw,32px); }
+.game-dialog .dialog-extra, #ultimateSpecs, #phReviews, .ph-review-row, #phReviewHistory { overflow-wrap: anywhere; min-width: 0; }
+.game-dialog fieldset, .profile fieldset { min-inline-size: 0; }
+.profile { width: min(100%, 800px); }
+.profile .identity > div:not(.avatar) { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.profile .panel { min-width: 0; overflow-wrap: anywhere; }
+.profile #library > div { flex-wrap: wrap; }
+.profile #library img { max-width: min(120px, 100%); height: auto; }
+.profile #library strong { flex: 1 1 120px; min-width: 0; }
+.profile #phPassword input:not([type=checkbox]), .profile textarea, .profile meter { max-width: 100%; width: 100%; }
+.login-body .auth-form, .login-body .field, .login-body .captcha-wrap, .login-body .playhub-captcha { min-width: 0; max-width: 100%; }
+.login-body .auth-tabs { display: flex; flex-wrap: wrap; }
+.login-body .auth-tab { flex: 1 1 100px; min-height: 44px; }
+.accessibility-panel { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow: auto; }
+.feature-carousel .feature-overlay { left: 76px; right: 76px; max-width: 540px; }
+.feature-carousel .feature-overlay h3 { overflow-wrap: anywhere; }
+.carousel-dots .dot { width: 44px; height: 44px; background: transparent; box-shadow: none; opacity: 1; display: grid; place-items: center; }
+.carousel-dots .dot.is-active { width: 44px; background: transparent; box-shadow: none; }
+.carousel-dots .dot::after { content: ''; width: 10px; height: 10px; border-radius: 10px; background: var(--muted,#aaa); }
+.carousel-dots .dot.is-active::after { width: 28px; background: var(--primary,#a78bfa); }
+:where(.favorite-button,.details-button,.filter-button,.catalog-pagination button,.menu-toggle,.header-actions .icon-button) { min-height: 44px; }
+.favorite-button, .catalog-pagination button, .menu-toggle, .header-actions .icon-button { min-width: 44px; }
+@media (max-width: 1024px) {
+ .site-header .header-inner { gap: 12px; flex-wrap: wrap; position: relative; padding-block: 8px; }
+ .site-header .menu-toggle { display: block; margin-left: auto; }
+ .site-header .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 12px; background: var(--surface,#171622); border: 1px solid var(--border,#373344); border-radius: 12px; flex-direction: column; align-items: stretch; gap: 4px; max-height: 65vh; overflow: auto; z-index: 10; }
+ .site-header .main-nav.is-open { display: flex; }
+ .main-nav a { padding: 12px; min-height: 44px; }
+ .game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+ .hero { gap: 22px; }
+ .hero-art { overflow: hidden; }
+ .login-premium-wrap { display: grid; grid-template-columns: minmax(0,1fr); width: min(100%,680px); margin-inline: auto; padding: 24px 16px; gap: 24px; }
+ .login-premium-wrap .login-card { width: 100%; max-width: 100%; margin-inline: auto; }
+ .login-showcase-art { display: none; }
+ .login-showcase h1 { font-size: clamp(1.7rem,5vw,2.8rem); }
+}
+@media (max-width: 700px) {
+ .container { width: calc(100% - 24px); max-width: 100%; }
+ .site-header .header-inner { gap: 8px; }
+ .site-header .brand { gap: 6px; font-size: .9rem; }
+ .site-header .brand .playhub-brand-logo { width: 32px; height: 32px; }
+ .site-header .header-actions { flex: 0 1 auto; gap: 6px; min-width: 0; }
+ #accountLink { max-width: 120px; padding-inline: 10px; }
+ .hero { min-height: 0; padding-block: 38px; grid-template-columns: minmax(0,1fr); }
+ .hero h1 { font-size: clamp(1.85rem,7vw,3rem); line-height: 1.1; }
+ .hero-art { min-height: 300px; }
+ .art-card { width: 190px; height: 255px; padding: 18px; }
+ .art-card strong { font-size: 2.5rem; }
+ .art-card-back { transform: translate(42px,-12px) rotate(10deg); }
+ .art-card-front { transform: translate(-28px,10px) rotate(-7deg); }
+ .floating-chip { font-size: .58rem; padding: 7px 9px; }
+ .chip-top { top: 16px; }.chip-bottom { bottom: 14px; }
+ .feature-carousel { height: auto; min-height: 0; }
+ .feature-carousel .feature-slide { position: absolute; }
+ .feature-carousel .feature-slide.is-active { position: relative; min-height: 300px; display: grid; align-items: center; }
+ .feature-carousel .feature-slide img { position: absolute; inset: 0; }
+ .feature-carousel .feature-overlay { position: relative; top: auto; left: auto; right: auto; transform: none; max-width: none; margin: 24px 56px; }
+ .feature-carousel .feature-overlay h3 { font-size: clamp(1.45rem,5vw,2.2rem); }
+ .feature-carousel .feature-overlay p { font-size: .9rem; }
+ .feature-carousel .carousel-arrow { width: 44px; height: 44px; }
+ .feature-carousel .carousel-arrow-prev { left: 5px; }.feature-carousel .carousel-arrow-next { right: 5px; }
+ .catalog-heading { flex-direction: column; align-items: stretch; }
+ .catalog-tools, .catalog-tool-group { width: 100%; }
+ .sort-control { max-width: 100%; flex-wrap: wrap; }
+ .sort-control select { min-width: 0; max-width: 100%; }
+ .search-box { width: 100%; }
+ .section,.featured-section { padding-block: 40px; }
+ .contact-form { padding: 18px; }
+ .profile { margin: 12px auto; padding: 12px; }
+ .profile .panel { padding: 18px; margin-block: 16px; border-radius: 18px; }
+ .login-premium-wrap .login-card { padding: 20px 16px; }
+ .login-body input:not([type=checkbox]):not([type=radio]), .profile input:not([type=checkbox]):not([type=radio]), textarea, select { font-size: 16px; }
+ .accessibility-fab { right: 12px; bottom: 12px; }
+ .accessibility-panel { right: 12px; bottom: 76px; width: min(310px,calc(100% - 24px)); }
+ .toast-region { left: 12px; right: 12px; bottom: 78px; }
+}
+@media (max-width: 519px) {
+ .game-grid { grid-template-columns: minmax(0,1fr); }
+ .site-header .header-actions { margin-left: auto; }
+ .ph-stat-grid { grid-template-columns: minmax(0,1fr); }
+ .profile .identity { justify-content: center; text-align: center; }
+ .profile .identity > div:not(.avatar) { flex-basis: 100%; }
+ .profile .choices { gap: 8px; }
+ .login-premium-wrap { padding: 12px; }
+ .login-premium-wrap .login-card { padding: 16px 12px; }
+}
+@media (hover: none) { .game-card:hover { transform: none; } .game-card:hover .game-cover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+@media (max-width: 1024px) { main section[id] { scroll-margin-top: 135px; } }

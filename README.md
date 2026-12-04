@@ -1,139 +1,77 @@
-# 🎮 PlayHub — Dark Premium
+# PlayHub | Dark Premium
 
-**Um catálogo de jogos com interface moderna, responsiva e tema Dark Premium.**
+Catálogo gamer e área do jogador desenvolvidos como projeto acadêmico de Desenvolvimento de Interfaces. O PlayHub reúne 300 jogos em uma interface responsiva, com recursos de descoberta, personalização e interação.
 
-O PlayHub é um projeto acadêmico desenvolvido na disciplina de Desenvolvimento de Interfaces. Seu objetivo é apresentar uma plataforma de jogos com navegação intuitiva, recursos de pesquisa, filtros, favoritos e sistema de autenticação.
+**Repositório:** https://github.com/giovannacramos-ai/PlayHub  
+**Versão planejada:** 1.0.0
 
-🔗 **Repositório:** https://github.com/giovannacramos-ai/PlayHub
+## Funcionalidades
 
----
+- Catálogo de 300 jogos, busca, filtros, ordenação, paginação, destaques e carrossel.
+- Fichas com capas, descrições, plataformas, informações técnicas e fontes, quando disponíveis.
+- Cadastro, login, logout, reCAPTCHA v2, recuperação de senha por e-mail e alteração de senha pelo perfil.
+- Perfil com avatar, foto e biografia; favoritos vinculados à conta; avaliações e comentários.
+- Dashboard com estatísticas e conquistas baseadas na atividade do jogador.
+- Temas claro e escuro, controles de acessibilidade e layout adaptável a computadores, tablets e celulares.
 
-## 📌 Funcionalidades
+## Tecnologias e requisitos
 
-- **Catálogo de jogos:** reúne 300 títulos.
-- **Pesquisa:** permite localizar jogos pelo catálogo.
-- **Filtros e paginação:** facilitam a navegação entre os jogos.
-- **Favoritos:** permite salvar jogos localmente.
-- **Carrossel:** possui setas laterais e indicadores clicáveis.
-- **Autenticação:** cadastro, login e gerenciamento de sessão.
-- **Recuperação de senha:** utiliza tokens com validade de 30 minutos.
-- **Detalhes dos jogos:** apresenta informações específicas quando disponíveis no catálogo.
-- **Capas dos jogos:** utiliza imagens da Steam quando disponíveis e uma arte alternativa quando necessário.
-- **Tema escuro e claro:** permite alternar a aparência da interface.
-- **Design responsivo:** adapta o layout a diferentes tamanhos de tela.
+HTML5, CSS3, JavaScript, PHP, MySQL/MariaDB, PDO, PHPMailer e Google reCAPTCHA. Utilize uma versão suportada do PHP compatível com as dependências (o ambiente de testes informado utilizou PHP 8.5.13 e PHPMailer 7.3.0). Habilite `pdo_mysql`, `mbstring`, `curl`, `fileinfo` e `openssl`. É necessário um servidor PHP, como Apache no XAMPP, e conexão com a internet para serviços externos (as artes do catálogo público são locais).
 
-## 🛠️ Tecnologias utilizadas
+## Instalação local no Windows
 
-| Tecnologia | Aplicação |
+1. Baixe ou clone este repositório.
+2. Coloque os arquivos na pasta `C:\xampp\htdocs\PlayHubWeb` (ajuste ao caminho do seu XAMPP). Não coloque arquivos privados ou backups nessa pasta.
+3. Inicie Apache e MySQL no XAMPP.
+4. Em uma instalação nova, importe **`database-install.sql`** pelo phpMyAdmin (`http://localhost/phpmyadmin`). O script cria o banco `playhub` e oito tabelas, sem dados pessoais. `database.sql` é a estrutura inicial antiga e não basta para todos os recursos. Não importe sobre uma base importante sem backup; `CREATE TABLE IF NOT EXISTS` não é uma migração de esquemas incompatíveis.
+5. Configure a conexão conforme `config.php`. As variáveis `PLAYHUB_DB_HOST`, `PLAYHUB_DB_NAME`, `PLAYHUB_DB_USER` e `PLAYHUB_DB_PASS` devem ser definidas no ambiente do servidor, quando necessário. `.env.example` é apenas documentação e não é carregado automaticamente. Não utilize os valores fictícios como credenciais reais.
+6. Configure reCAPTCHA e SMTP como descrito abaixo. Confira a existência de `PHPMailer/src/` e da licença original da biblioteca.
+7. Abra `http://localhost/PlayHubWeb/index.html` no navegador e teste as funcionalidades com uma conta de demonstração.
+
+### Configuração privada (fora do repositório)
+
+Crie a pasta `C:\xampp\playhub_private` fora de `htdocs`. Os dois arquivos PHP descritos abaixo devem retornar arrays associativos PHP. Use seus próprios valores, mantenha permissões de acesso restritas e nunca publique esses arquivos.
+
+| Arquivo privado | Chaves esperadas |
 |---|---|
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização e responsividade |
-| JavaScript | Interatividade e catálogo |
-| PHP | Autenticação e processamento |
-| MySQL | Armazenamento de dados |
+| `recaptcha.php` | `site_key`, `secret_key` |
+| `smtp.php` | `host`, `port`, `username`, `password`, `from_name`, `base_url` |
 
-## 📂 Organização do projeto
+- reCAPTCHA: configure chaves v2 do tipo checkbox para `localhost`. A implementação atual verifica esse hostname no servidor; a configuração deve ser adaptada para outro domínio.
+- SMTP: utilize um provedor autorizado; por exemplo, Gmail com STARTTLS, porta 587 e senha de aplicativo, quando disponível. Mantenha a verificação TLS habilitada. Para execução local, `base_url` deve corresponder a `http://localhost/PlayHubWeb`. Um link de recuperação com localhost funciona apenas na máquina que hospeda o site.
 
-```text
-PlayHub/
-│
-├── api/
-│   └── Endpoints de autenticação
-│
-├── assets/
-│   └── Imagens e recursos visuais
-│
-├── css/
-│   └── Arquivos de estilo
-│
-├── js/
-│   └── Scripts e dados dos jogos
-│
-├── config.php
-├── database.sql
-├── index.html
-├── login.html
-├── login.php
-├── reset-password.php
-└── README.md
-```
+## Estrutura do projeto
 
-## 💻 Requisitos para execução
+| Caminho | Responsabilidade |
+|---|---|
+| `index.html` | Página inicial e catálogo |
+| `login.php`, `reset-password.php` | Autenticação e recuperação |
+| `profile.php`, `photo.php` | Perfil do jogador e foto |
+| `api/` | Endpoints PHP e validações no servidor |
+| `assets/` | Identidade visual e recursos locais |
+| `css/` | Estilos, temas e responsividade |
+| `js/` | Interações, catálogo e dashboard |
+| `PHPMailer/` | Biblioteca de e-mail e licença original |
+| `config.php` | Conexão ao banco e sessões |
+| `database-install.sql` | Estrutura SQL para instalações novas |
+| `.gitignore`, `.htaccess` | Exclusões do Git e regras do Apache |
 
-Para executar o projeto localmente, são necessários:
+## Segurança e privacidade
 
-- Windows ou outro sistema compatível;
-- XAMPP ou servidor equivalente;
-- PHP 8 ou superior;
-- MySQL ou MariaDB;
-- Extensões PDO e `pdo_mysql` habilitadas;
-- Navegador atualizado.
+O projeto utiliza consultas parametrizadas, hashes de senhas, tokens de recuperação com expiração e uso único, validação CSRF, reCAPTCHA, limites de tentativas, controles de sessão e validação de fotos. Os testes funcionais de Security Pro (15) e Responsive Pro (18) foram reportados como aprovados no ambiente local. A triagem de publicação inclui sintaxe PHP, verificações HTTP e busca heurística de possíveis segredos nos arquivos e no histórico Git disponível. Esses controles e testes não constituem certificação de segurança nem substituem testes de integração, auditoria de dependências ou revisão para produção.
 
-## 🚀 Como executar localmente
+Não inclua senhas, chaves secretas, arquivos de configuração privada, exportações com dados de usuários, fotos pessoais, logs ou backups no Git. Em hospedagem real, utilize HTTPS, conta de banco com privilégios mínimos e configurações próprias de SMTP e reCAPTCHA. A demonstração local não deve ser exposta diretamente à internet.
 
-1. Instale e abra o XAMPP.
-2. Coloque a pasta do projeto em `C:\xampp\htdocs\PlayHub`.
-3. Inicie os serviços Apache e MySQL.
-4. Acesse o phpMyAdmin pelo endereço `http://localhost/phpmyadmin`.
-5. Crie ou selecione o banco de dados e importe o arquivo `database.sql`.
-6. Confira as configurações de conexão no arquivo `config.php`.
-7. Abra o projeto no navegador:
+## Catálogo, imagens e direitos
 
-   `http://localhost/PlayHub/`
+Esta edição pública mantém 300 IDs de catálogo, incluindo registros legados/duplicados de Outer Wilds e Hitman. As descrições são textos novos em português redigidos com assistência de IA. As capas e os destaques são artes tipográficas e geométricas locais, não oficiais, sem reproduzir as capas de terceiros. Os requisitos são resumos de campos técnicos; confirme os dados nas fontes. As datas de referência podem corresponder à edição da loja, não ao lançamento original. Não há afiliação com as marcas citadas.
 
-8. Acesse a tela de login, crie uma conta e teste a autenticação.
+Veja [créditos e direitos de terceiros](THIRD_PARTY_NOTICES.md) e [fontes por jogo](FONTES-CATALOGO.md). Não há autorização geral para redistribuir capas oficiais. O aviso de créditos não é uma licença do código nem uma certificação de conformidade jurídica.
 
-**Importante:** o projeto utiliza PHP e MySQL. Por isso, não funciona corretamente abrindo os arquivos HTML diretamente ou utilizando apenas o Live Server do VS Code.
+## Publicação
 
-## 🔐 Segurança e recuperação de senha
-
-O sistema de autenticação utiliza:
-
-- Sessões PHP;
-- Proteção CSRF;
-- Criptografia de senhas com `password_hash`;
-- Tokens de recuperação de senha;
-- Validade de 30 minutos para os tokens;
-- Uso único dos tokens de recuperação.
-
-O envio do link de recuperação depende da configuração de SMTP ou de uma função `mail()` funcional no servidor.
-
-No XAMPP, o envio de e-mails normalmente exige configuração adicional.
-
-## 🗃️ Banco de dados
-
-O arquivo `database.sql` contém a estrutura inicial do banco de dados utilizado pelo sistema.
-
-Ele inclui as tabelas necessárias para o funcionamento da autenticação e da recuperação de senha.
-
-Não publique senhas reais, dados pessoais de usuários ou cópias de bancos de dados com informações privadas.
-
-## 🌐 Publicação e hospedagem
-
-O código-fonte está disponível publicamente no GitHub:
-
-https://github.com/giovannacramos-ai/PlayHub
-
-**Atenção:** o GitHub Pages não executa PHP nem MySQL. Para disponibilizar o sistema completo na internet, será necessário utilizar uma hospedagem compatível com PHP e banco de dados.
-
-Também será necessário configurar HTTPS, conexão com o banco de dados e serviço de envio de e-mails.
-
-## 🖼️ Imagens e informações dos jogos
-
-As capas externas dependem da disponibilidade das imagens e dos respectivos identificadores da Steam.
-
-Quando uma imagem não está disponível, o projeto utiliza uma arte alternativa local.
-
-O catálogo possui 300 jogos, mas nem todos têm todas as informações detalhadas cadastradas. Os campos sem dados confirmados são apresentados como não informados.
-
-## 🎓 Sobre o projeto
-
-O PlayHub foi desenvolvido como atividade acadêmica com o propósito de aplicar conhecimentos de desenvolvimento web, organização de arquivos, criação de interfaces, responsividade, interatividade e integração com banco de dados.
-
-**Projeto:** PlayHub — Dark Premium  
-**Categoria:** Desenvolvimento de Interfaces  
-**Repositório:** GitHub público
+O GitHub é utilizado para compartilhar o código-fonte e seu histórico. GitHub Pages não executa PHP nem MySQL; a experiência completa deve ser executada em um ambiente PHP configurado. Uma implantação pública exige revisão e configuração adicionais.
 
 ---
 
-*Desenvolvido para fins acadêmicos e de aprendizado.*
+Projeto acadêmico de Desenvolvimento de Interfaces.

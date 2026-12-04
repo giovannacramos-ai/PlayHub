@@ -3,9 +3,9 @@
   if (!link) return;
   fetch('api/session.php', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(data => {
     if (!data.user) return;
-    link.textContent = `Olá, ${data.user.name.split(' ')[0]}`;
-    link.href = '#';
-    link.title = data.user.email;
+    link.textContent = `👤 ${data.user.name.split(' ')[0]}`;
+    link.href = 'profile.php';
+    link.title = 'Meu perfil';
     const logout = document.createElement('button');
     logout.type = 'button'; logout.className = 'button button-outline button-small'; logout.textContent = 'Sair'; logout.id = 'logoutButton';
     link.insertAdjacentElement('afterend', logout);

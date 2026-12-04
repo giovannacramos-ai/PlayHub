@@ -1,0 +1,7 @@
+(()=>{
+ const f=document.getElementById('phPassword'), n=f.elements.password, status=document.getElementById('phPasswordStatus'), btn=f.querySelector('button');
+ const strength=()=>{const v=n.value; const score=v.length<8?0:[v.length>=8,v.length>=12,v.length>=16,/[a-z]/i.test(v)&&/[^a-z]/i.test(v)].filter(Boolean).length; document.getElementById('phStrength').value=score; document.getElementById('phStrengthText').textContent=v?'Força estimada: '+['Muito fraca','Fraca','Regular','Boa','Forte'][score]:'';};
+ n.addEventListener('input',strength);
+ document.getElementById('phShow').addEventListener('change',e=>{for(const k of ['current','password','confirm'])f.elements[k].type=e.target.checked?'text':'password';});
+ f.addEventListener('submit',async e=>{e.preventDefault(); if(btn.disabled)return; const d=Object.fromEntries(new FormData(f)); if(d.password!==d.confirm){status.textContent='As senhas não coincidem.';return;} if(new TextEncoder().encode(d.password).length>72){status.textContent='A nova senha deve ter até 72 bytes.';return;} btn.disabled=true; try{const r=await fetch('api/change-password.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();status.textContent=j.message||'Não foi possível alterar a senha.';if(r.ok&&j.ok){f.reset();strength();alert(j.message);location.replace('login.php');return;}}catch{status.textContent='Falha de comunicação. Se a senha foi alterada, entre novamente.';}finally{btn.disabled=false;}});
+})();
