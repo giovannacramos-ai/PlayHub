@@ -1,48 +1,137 @@
-# PlayHub — Dark Premium
+# 🎮 PlayHub — Dark Premium
 
-Projeto acadêmico de Desenvolvimento de Interfaces com catálogo de jogos, autenticação PHP/MySQL e interface responsiva.
+**Um catálogo de jogos com interface moderna, responsiva e tema Dark Premium.**
 
-## Recursos
-- Catálogo com 300 jogos, pesquisa, filtros, paginação e favoritos locais.
-- Carrossel com setas laterais e indicadores clicáveis.
-- Login e cadastro com PHP, MySQL, sessões, CSRF e `password_hash`.
-- Fluxo de recuperação de senha por token com validade de 30 minutos. O envio depende de SMTP/`mail()` configurado no servidor.
-- Capas da Steam para títulos com App ID cadastrado e capa alternativa local quando a imagem externa falhar ou não existir.
-- Ficha detalhada: dados específicos são exibidos quando foram cadastrados; campos sem fonte confirmada aparecem como não informados.
-- Tema escuro/claro, acessibilidade e layout responsivo.
+O PlayHub é um projeto acadêmico desenvolvido na disciplina de Desenvolvimento de Interfaces. Seu objetivo é apresentar uma plataforma de jogos com navegação intuitiva, recursos de pesquisa, filtros, favoritos e sistema de autenticação.
 
-## Requisitos
-- PHP 8+ com PDO e `pdo_mysql`.
-- MySQL/MariaDB.
-- Apache ou servidor equivalente com suporte a PHP.
+🔗 **Repositório:** https://github.com/giovannacramos-ai/PlayHub
 
-## Instalação local (XAMPP)
-1. Extraia `PlayHub_Dark_Premium_Pro` em `C:\xampp\htdocs\PlayHub`.
-2. Inicie Apache e MySQL pelo XAMPP.
-3. Abra `http://localhost/phpmyadmin`, importe `database.sql`.
-4. Confira as variáveis de conexão em `config.php` (padrão local do XAMPP: `root` sem senha, se não foi alterado).
-5. Acesse `http://localhost/PlayHub/`. O PHP não funciona pelo Live Server nem abrindo HTML com duplo clique.
-6. Entre em `login.php`, crie uma conta e teste o login.
+---
 
-## Recuperação de senha
-A tabela `password_resets` é criada pelo `database.sql`. Para enviar e-mails de recuperação, configure no servidor `PLAYHUB_BASE_URL`, `PLAYHUB_MAIL_FROM` e um serviço SMTP/`mail()` funcional. No XAMPP local, o envio de e-mail geralmente não vem configurado. Sem SMTP, o sistema não consegue entregar o link; não há senha temporária nem link exposto na tela.
+## 📌 Funcionalidades
 
-## Publicar no GitHub
-1. Crie um repositório público chamado `playhub`.
-2. Não envie `.env`, senhas, tokens, dados de usuários ou cópias do banco real. O `.gitignore` já bloqueia arquivos locais comuns.
-3. Envie o conteúdo desta pasta para o repositório (incluindo `database.sql`, que contém apenas a estrutura inicial).
-4. O GitHub Pages não executa PHP/MySQL. O repositório público serve para compartilhar o código; para disponibilizar login online, hospede o projeto em serviço compatível com PHP e banco de dados e configure HTTPS e SMTP.
+- **Catálogo de jogos:** reúne 300 títulos.
+- **Pesquisa:** permite localizar jogos pelo catálogo.
+- **Filtros e paginação:** facilitam a navegação entre os jogos.
+- **Favoritos:** permite salvar jogos localmente.
+- **Carrossel:** possui setas laterais e indicadores clicáveis.
+- **Autenticação:** cadastro, login e gerenciamento de sessão.
+- **Recuperação de senha:** utiliza tokens com validade de 30 minutos.
+- **Detalhes dos jogos:** apresenta informações específicas quando disponíveis no catálogo.
+- **Capas dos jogos:** utiliza imagens da Steam quando disponíveis e uma arte alternativa quando necessário.
+- **Tema escuro e claro:** permite alternar a aparência da interface.
+- **Design responsivo:** adapta o layout a diferentes tamanhos de tela.
 
-### Envio pelo Git (terminal)
-```bash
-git init
-git add .
-git commit -m "Publica projeto PlayHub Dark Premium"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/playhub.git
-git push -u origin main
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Interatividade e catálogo |
+| PHP | Autenticação e processamento |
+| MySQL | Armazenamento de dados |
+
+## 📂 Organização do projeto
+
+```text
+PlayHub/
+│
+├── api/
+│   └── Endpoints de autenticação
+│
+├── assets/
+│   └── Imagens e recursos visuais
+│
+├── css/
+│   └── Arquivos de estilo
+│
+├── js/
+│   └── Scripts e dados dos jogos
+│
+├── config.php
+├── database.sql
+├── index.html
+├── login.html
+├── login.php
+├── reset-password.php
+└── README.md
 ```
-Substitua `SEU-USUARIO` pelo seu usuário do GitHub. Se o repositório já tiver commits, siga a orientação do GitHub para evitar sobrescrever o histórico.
 
-## Dados do catálogo
-Os 300 títulos estão em `js/games-data.js`. As informações específicas são preenchidas apenas para jogos cujos dados foram cadastrados no projeto. Os demais mostram claramente os campos ainda não informados. As capas da Steam dependem de internet e da disponibilidade do App ID; a arte local é usada como fallback, não como capa oficial.
+## 💻 Requisitos para execução
+
+Para executar o projeto localmente, são necessários:
+
+- Windows ou outro sistema compatível;
+- XAMPP ou servidor equivalente;
+- PHP 8 ou superior;
+- MySQL ou MariaDB;
+- Extensões PDO e `pdo_mysql` habilitadas;
+- Navegador atualizado.
+
+## 🚀 Como executar localmente
+
+1. Instale e abra o XAMPP.
+2. Coloque a pasta do projeto em `C:\xampp\htdocs\PlayHub`.
+3. Inicie os serviços Apache e MySQL.
+4. Acesse o phpMyAdmin pelo endereço `http://localhost/phpmyadmin`.
+5. Crie ou selecione o banco de dados e importe o arquivo `database.sql`.
+6. Confira as configurações de conexão no arquivo `config.php`.
+7. Abra o projeto no navegador:
+
+   `http://localhost/PlayHub/`
+
+8. Acesse a tela de login, crie uma conta e teste a autenticação.
+
+**Importante:** o projeto utiliza PHP e MySQL. Por isso, não funciona corretamente abrindo os arquivos HTML diretamente ou utilizando apenas o Live Server do VS Code.
+
+## 🔐 Segurança e recuperação de senha
+
+O sistema de autenticação utiliza:
+
+- Sessões PHP;
+- Proteção CSRF;
+- Criptografia de senhas com `password_hash`;
+- Tokens de recuperação de senha;
+- Validade de 30 minutos para os tokens;
+- Uso único dos tokens de recuperação.
+
+O envio do link de recuperação depende da configuração de SMTP ou de uma função `mail()` funcional no servidor.
+
+No XAMPP, o envio de e-mails normalmente exige configuração adicional.
+
+## 🗃️ Banco de dados
+
+O arquivo `database.sql` contém a estrutura inicial do banco de dados utilizado pelo sistema.
+
+Ele inclui as tabelas necessárias para o funcionamento da autenticação e da recuperação de senha.
+
+Não publique senhas reais, dados pessoais de usuários ou cópias de bancos de dados com informações privadas.
+
+🌐 Publicação e hospedagem
+
+O código-fonte está disponível publicamente no GitHub:
+
+https://github.com/giovannacramos-ai/PlayHub
+
+Atenção: o GitHub Pages não executa PHP nem MySQL. Para disponibilizar o sistema completo na internet, será necessário utilizar uma hospedagem compatível com PHP e banco de dados.
+
+Também será necessário configurar HTTPS, conexão com o banco de dados e serviço de envio de e-mails.
+
+🖼️ Imagens e informações dos jogos
+
+As capas externas dependem da disponibilidade das imagens e dos respectivos identificadores da Steam.
+
+Quando uma imagem não está disponível, o projeto utiliza uma arte alternativa local.
+
+O catálogo possui 300 jogos, mas nem todos têm todas as informações detalhadas cadastradas. Os campos sem dados confirmados são apresentados como não informados.
+
+🎓 Sobre o projeto
+
+O PlayHub foi desenvolvido como atividade acadêmica com o propósito de aplicar conhecimentos de desenvolvimento web, organização de arquivos, criação de interfaces, responsividade, interatividade e integração com banco de dados.
+
+Projeto: PlayHub — Dark Premium
+Categoria: Desenvolvimento de Interfaces
+Repositório: GitHub público
+
+Desenvolvido para fins acadêmicos e de aprendizado.
