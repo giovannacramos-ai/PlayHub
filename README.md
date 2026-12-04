@@ -1,13 +1,46 @@
-# PlayHub | Dark Premium
+<p align="center">
+  <img src="assets/playhub-logo.png" alt="Logotipo PlayHub" width="128">
+</p>
 
-Catálogo gamer e área do jogador desenvolvidos como projeto acadêmico de Desenvolvimento de Interfaces. O PlayHub reúne 300 jogos em uma interface responsiva, com recursos de descoberta, personalização e interação.
+<h1 align="center">🎮 PlayHub — Dark Premium</h1>
 
-**Repositório:** https://github.com/giovannacramos-ai/PlayHub  
-**Versão planejada:** 1.0.0
+<p align="center"><strong>Seu próximo universo começa aqui.</strong></p>
+
+<p align="center">
+  Descubra novos jogos, explore diferentes estilos e personalize sua jornada gamer.
+</p>
+
+<p align="center">
+  <a href="https://github.com/giovannacramos-ai/PlayHub/releases/tag/v1.0.0"><strong>Public Edition v1.0.0</strong></a> ·
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#instalação-local-no-windows">Instalação</a> ·
+  <a href="FONTES-CATALOGO.md">Fontes do catálogo</a>
+</p>
+
+---
+
+## Sobre o projeto
+
+O **PlayHub** é uma plataforma web acadêmica dedicada à descoberta de jogos digitais. Desenvolvida na disciplina de Desenvolvimento de Interfaces (2026), a aplicação combina uma identidade visual Dark Premium com recursos de pesquisa, interação e personalização da experiência do jogador.
+
+Mais do que um catálogo, o projeto integra frontend, backend e banco de dados para permitir que os usuários explorem títulos, organizem seus favoritos, registrem avaliações e acompanhem sua evolução em um dashboard personalizado. A interface foi construída com atenção à responsividade, à usabilidade e às diretrizes de acessibilidade WCAG, sem alegar conformidade integral.
+
+| Catálogo | Identidade visual | Experiência |
+| :---: | :---: | :---: |
+| **300 registros** de jogos | **303 artes** ilustrativas locais | **10 conquistas** calculadas pela atividade |
+| **6 categorias** para explorar | Temas claro e escuro | Perfil, favoritos e avaliações |
+
+### Tecnologias em destaque
+
+**HTML5 · CSS3 · JavaScript · PHP · MySQL/MariaDB · PDO · PHPMailer · Google reCAPTCHA**
+
+A edição pública foi preparada com descrições em português redigidas com assistência de IA, artes ilustrativas não oficiais e referências individuais para os jogos, preservando a identidade do projeto e documentando conteúdos de terceiros.
+
+> **Projeto acadêmico independente.** O GitHub disponibiliza o código-fonte; para executar todas as funcionalidades, é necessário configurar um servidor PHP, o banco de dados e os serviços externos. A release v1.0.0 está disponível no repositório.
 
 ## Funcionalidades
 
-- Catálogo de 300 jogos, busca, filtros, ordenação, paginação, destaques e carrossel.
+- Catálogo de 300 registros de jogos, busca, filtros, ordenação, paginação, destaques e carrossel.
 - Fichas com capas, descrições, plataformas, informações técnicas e fontes, quando disponíveis.
 - Cadastro, login, logout, reCAPTCHA v2, recuperação de senha por e-mail e alteração de senha pelo perfil.
 - Perfil com avatar, foto e biografia; favoritos vinculados à conta; avaliações e comentários.
